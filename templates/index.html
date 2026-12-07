@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <p class="eyebrow">Academic Analytics</p>
+        <h1>Student Performance Predictor</h1>
+        <p class="subtitle">Enter the student's academic details to estimate their final grade.</p>
+
+        {% if error %}
+        <div class="alert" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <label for="studytime">Weekly study time</label>
+            <select id="studytime" name="studytime" required>
+                <option value="1">1 - Less than 2 hours</option>
+                <option value="2">2 - 2 to 5 hours</option>
+                <option value="3">3 - 5 to 10 hours</option>
+                <option value="4">4 - More than 10 hours</option>
+            </select>
+
+            <label for="failures">Past class failures</label>
+            <input id="failures" name="failures" type="number" min="0" max="20" value="0" required>
+
+            <label for="absences">Number of absences</label>
+            <input id="absences" name="absences" type="number" min="0" max="93" value="0" required>
+
+            <div class="grade-grid">
+                <div>
+                    <label for="G1">First period grade (G1)</label>
+                    <input id="G1" name="G1" type="number" min="0" max="20" step="1" value="10" required>
+                </div>
+                <div>
+                    <label for="G2">Second period grade (G2)</label>
+                    <input id="G2" name="G2" type="number" min="0" max="20" step="1" value="10" required>
+                </div>
+            </div>
+
+            <button type="submit">Predict Final Grade</button>
+        </form>
+    </main>
+</body>
+</html>

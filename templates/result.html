@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card result-card">
+        <p class="eyebrow">Prediction Complete</p>
+        <h1>Estimated Final Grade</h1>
+        <div class="score">{{ prediction }}</div>
+        <p class="result-label">out of 20</p>
+        <div class="status">{{ result }}</div>
+        <a class="back-link" href="{{ url_for('home') }}">Make Another Prediction</a>
+    </main>
+</body>
+</html>
